@@ -1,0 +1,256 @@
+/* =================================
+   1. COLOUR VARIABLES & LAYOUT SETTINGS
+================================= */
+
+:root {
+  --color-background: #f8fafc;
+  --color-primary: #2563eb;
+  --color-text: #111827;
+  --color-muted: #64748b;
+
+  --color-dark-background: #111827;
+  --color-dark-surface: #1f2937;
+  --color-dark-primary: #14b8a6;
+  --color-dark-text: #f9fafb;
+
+  --header-height: 76px;
+  --container-width: 1200px;
+}
+
+/* =================================
+   2. GLOBAL RESET & BASE STYLES
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =================================
+   3. SITE HEADER
+================================= */
+
+.site-header {
+  background-color: var(--color-dark-background);
+  color: var(--color-dark-text);
+
+  min-height: var(--header-height);
+  padding: 0 24px;
+
+  display: flex;
+  align-items: center;
+
+  position: relative;
+  z-index: 1000;
+}
+
+/* Constrains and aligns the header content */
+
+.header-container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* =================================
+   4. BRAND NAME
+================================= */
+
+.brand {
+  color: var(--color-dark-text);
+  text-decoration: none;
+
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+
+  white-space: nowrap;
+}
+
+/* =================================
+   5. DESKTOP NAVIGATION
+================================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--color-dark-text);
+  text-decoration: none;
+
+  font-size: 15px;
+  font-weight: 500;
+
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--color-dark-primary);
+}
+
+/* Visible keyboard focus indicators for interactive header elements */
+
+.brand:focus-visible,
+.nav-links a:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--color-dark-primary);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+/* =================================
+   6. MOBILE MENU BUTTON
+================================= */
+
+.menu-toggle {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+
+  background: transparent;
+  border: 1px solid rgba(249, 250, 251, 0.25);
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  display: block;
+
+  width: 21px;
+  height: 2px;
+
+  background-color: var(--color-dark-text);
+  border-radius: 2px;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Transforms the hamburger icon into a close icon when the menu is open */
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =================================
+   7. TABLET & MOBILE NAVIGATION
+================================= */
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0 20px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .navigation {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: 0;
+
+    width: 100%;
+    padding: 12px 20px 20px;
+
+    background-color: var(--color-dark-background);
+    border-top: 1px solid rgba(249, 250, 251, 0.1);
+  }
+
+  /* Displays the navigation when the mobile menu is activated */
+
+  .navigation.active {
+    display: block;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 13px 12px;
+
+    border-radius: 6px;
+  }
+
+  .nav-links a:hover {
+    background-color: var(--color-dark-surface);
+  }
+}
+
+/* =================================
+   8. SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+  .site-header {
+    padding: 0 14px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+}
+
+/* =================================
+   9. REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Minimises animations for visitors who prefer reduced motion */
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
