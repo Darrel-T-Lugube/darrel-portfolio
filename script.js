@@ -48,3 +48,11 @@ document.addEventListener('keydown', (event) => {
     menuToggle.setAttribute('aria-label', 'Open navigation menu');
   }
 });
+
+// Automatically update the footer copyright year
+
+const currentYear = document.querySelector('#current-year');
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
+}
